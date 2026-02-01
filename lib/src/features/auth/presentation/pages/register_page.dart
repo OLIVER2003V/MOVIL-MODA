@@ -193,6 +193,9 @@ class _RegisterPageState extends State<RegisterPage> {
                                         TextFormField(
                                           controller: _nameController,
                                           keyboardType: TextInputType.name,
+                                          style: TextStyle(
+                                            color: AppPalette.gray800,
+                                          ),
                                           decoration: InputDecoration(
                                             hintText: '| John Doe',
                                             hintStyle: const TextStyle(
@@ -270,6 +273,9 @@ class _RegisterPageState extends State<RegisterPage> {
                                           controller: _emailController,
                                           keyboardType:
                                               TextInputType.emailAddress,
+                                          style: TextStyle(
+                                            color: AppPalette.gray800,
+                                          ),
                                           decoration: InputDecoration(
                                             hintText: '| demo@email.com',
                                             hintStyle: const TextStyle(
@@ -349,6 +355,9 @@ class _RegisterPageState extends State<RegisterPage> {
                                         TextFormField(
                                           controller: _passwordController,
                                           obscureText: _obscurePassword,
+                                          style: TextStyle(
+                                            color: AppPalette.gray800,
+                                          ),
                                           decoration: InputDecoration(
                                             hintText: '| enter your password',
                                             hintStyle: const TextStyle(
@@ -444,6 +453,9 @@ class _RegisterPageState extends State<RegisterPage> {
                                           controller:
                                               _confirmPasswordController,
                                           obscureText: _obscureConfirmPassword,
+                                          style: TextStyle(
+                                            color: AppPalette.gray800,
+                                          ),
                                           decoration: InputDecoration(
                                             hintText: '| confirm your password',
                                             hintStyle: const TextStyle(

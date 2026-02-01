@@ -143,15 +143,16 @@ class _CommunityPageState extends State<CommunityPage> {
   }
 
   Widget _buildLoadingView() {
+    final theme = Theme.of(context);
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          CircularProgressIndicator(color: AppPalette.softCoral),
+          CircularProgressIndicator(color: theme.colorScheme.primary),
           const SizedBox(height: 16),
           Text(
             'Cargando publicaciones...',
-            style: TextStyle(color: AppPalette.charcoal.withOpacity(0.6)),
+            style: TextStyle(color: theme.colorScheme.onSurface.withOpacity(0.6)),
           ),
         ],
       ),
@@ -159,6 +160,7 @@ class _CommunityPageState extends State<CommunityPage> {
   }
 
   Widget _buildErrorView(CommunityProvider provider) {
+    final theme = Theme.of(context);
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32),
@@ -173,14 +175,14 @@ class _CommunityPageState extends State<CommunityPage> {
             const SizedBox(height: 16),
             Text(
               'Error al cargar',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+              style: theme.textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
             ),
             const SizedBox(height: 8),
             Text(
               provider.errorMessage!,
-              style: TextStyle(color: AppPalette.charcoal.withOpacity(0.6)),
+              style: TextStyle(color: theme.colorScheme.onSurface.withOpacity(0.6)),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 24),
@@ -196,6 +198,7 @@ class _CommunityPageState extends State<CommunityPage> {
   }
 
   Widget _buildEmptyView() {
+    final theme = Theme.of(context);
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32),
@@ -206,26 +209,26 @@ class _CommunityPageState extends State<CommunityPage> {
               width: 120,
               height: 120,
               decoration: BoxDecoration(
-                color: AppPalette.softCoral.withOpacity(0.1),
+                color: theme.colorScheme.primary.withOpacity(0.1),
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 Icons.people_outline,
                 size: 60,
-                color: AppPalette.softCoral,
+                color: theme.colorScheme.primary,
               ),
             ),
             const SizedBox(height: 24),
             Text(
               'Sin publicaciones',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+              style: theme.textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
             ),
             const SizedBox(height: 8),
             Text(
               'Se el primero en compartir tu outfit con la comunidad',
-              style: TextStyle(color: AppPalette.charcoal.withOpacity(0.6)),
+              style: TextStyle(color: theme.colorScheme.onSurface.withOpacity(0.6)),
               textAlign: TextAlign.center,
             ),
           ],
@@ -239,15 +242,17 @@ class _CommunityPageState extends State<CommunityPage> {
     final garments = outfit?.garmentOutfits ?? [];
     final hasReacted = provider.hasReacted(post.id);
     final isLoadingReaction = provider.isLoadingReaction(post.id);
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: theme.cardTheme.color,
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.08),
+            color: Colors.black.withOpacity(isDark ? 0.3 : 0.08),
             blurRadius: 20,
             offset: const Offset(0, 4),
           ),
@@ -293,7 +298,7 @@ class _CommunityPageState extends State<CommunityPage> {
                       Text(
                         _formatDate(post.createdAt),
                         style: TextStyle(
-                          color: AppPalette.charcoal.withOpacity(0.5),
+                          color: theme.colorScheme.onSurface.withOpacity(0.5),
                           fontSize: 12,
                         ),
                       ),
@@ -334,7 +339,7 @@ class _CommunityPageState extends State<CommunityPage> {
               child: Text(
                 outfit.description!,
                 style: TextStyle(
-                  color: AppPalette.charcoal.withOpacity(0.7),
+                  color: theme.colorScheme.onSurface.withOpacity(0.7),
                   fontSize: 14,
                 ),
                 maxLines: 2,
@@ -364,12 +369,12 @@ class _CommunityPageState extends State<CommunityPage> {
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                     decoration: BoxDecoration(
                       color: hasReacted
-                          ? AppPalette.softCoral.withOpacity(0.15)
-                          : AppPalette.lightGray,
+                          ? theme.colorScheme.primary.withOpacity(0.15)
+                          : (isDark ? AppPalette.gray700 : AppPalette.lightGray),
                       borderRadius: BorderRadius.circular(25),
                       border: Border.all(
                         color: hasReacted
-                            ? AppPalette.softCoral.withOpacity(0.3)
+                            ? theme.colorScheme.primary.withOpacity(0.3)
                             : Colors.transparent,
                       ),
                     ),
@@ -382,20 +387,20 @@ class _CommunityPageState extends State<CommunityPage> {
                             height: 20,
                             child: CircularProgressIndicator(
                               strokeWidth: 2,
-                              color: AppPalette.softCoral,
+                              color: theme.colorScheme.primary,
                             ),
                           )
                         else
                           Icon(
                             hasReacted ? Icons.favorite : Icons.favorite_border,
-                            color: hasReacted ? AppPalette.softCoral : AppPalette.charcoal,
+                            color: hasReacted ? theme.colorScheme.primary : theme.colorScheme.onSurface,
                             size: 22,
                           ),
                         const SizedBox(width: 8),
                         Text(
                           '${post.reactionCount}',
                           style: TextStyle(
-                            color: hasReacted ? AppPalette.softCoral : AppPalette.charcoal,
+                            color: hasReacted ? theme.colorScheme.primary : theme.colorScheme.onSurface,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -413,7 +418,7 @@ class _CommunityPageState extends State<CommunityPage> {
                     child: Text(
                       'Ver reacciones',
                       style: TextStyle(
-                        color: AppPalette.softCoral,
+                        color: theme.colorScheme.primary,
                         fontWeight: FontWeight.w500,
                         fontSize: 13,
                       ),
@@ -427,7 +432,7 @@ class _CommunityPageState extends State<CommunityPage> {
                   onPressed: () => _showPostDetail(post),
                   icon: Icon(
                     Icons.fullscreen,
-                    color: AppPalette.charcoal.withOpacity(0.5),
+                    color: theme.colorScheme.onSurface.withOpacity(0.5),
                   ),
                   tooltip: 'Ver completo',
                 ),
@@ -491,18 +496,23 @@ class _CommunityPageState extends State<CommunityPage> {
                             BorderRadius.only(bottomRight: Radius.circular(16)),
                             overlay: remaining > 0 ? '+$remaining' : null,
                           )
-                        : Container(
-                            decoration: BoxDecoration(
-                              color: AppPalette.lightGray,
-                              borderRadius:
-                                  BorderRadius.only(bottomRight: Radius.circular(16)),
-                            ),
-                            child: Center(
-                              child: Icon(
-                                Icons.checkroom,
-                                color: AppPalette.softGray,
-                              ),
-                            ),
+                        : Builder(
+                            builder: (context) {
+                              final isDark = Theme.of(context).brightness == Brightness.dark;
+                              return Container(
+                                decoration: BoxDecoration(
+                                  color: isDark ? AppPalette.gray700 : AppPalette.lightGray,
+                                  borderRadius:
+                                      BorderRadius.only(bottomRight: Radius.circular(16)),
+                                ),
+                                child: Center(
+                                  child: Icon(
+                                    Icons.checkroom,
+                                    color: isDark ? AppPalette.gray500 : AppPalette.gray400,
+                                  ),
+                                ),
+                              );
+                            },
                           ),
                   ),
                 ],
@@ -519,12 +529,15 @@ class _CommunityPageState extends State<CommunityPage> {
     BorderRadius borderRadius, {
     String? overlay,
   }) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
     return Stack(
       fit: StackFit.expand,
       children: [
         Container(
           decoration: BoxDecoration(
-            color: AppPalette.lightGray,
+            color: isDark ? AppPalette.gray700 : AppPalette.lightGray,
             borderRadius: borderRadius,
           ),
           clipBehavior: Clip.antiAlias,
@@ -534,7 +547,7 @@ class _CommunityPageState extends State<CommunityPage> {
                   fit: BoxFit.cover,
                   errorBuilder: (context, error, stackTrace) {
                     return Center(
-                      child: Icon(Icons.checkroom, color: AppPalette.softGray, size: 32),
+                      child: Icon(Icons.checkroom, color: isDark ? AppPalette.gray500 : AppPalette.gray400, size: 32),
                     );
                   },
                   loadingBuilder: (context, child, loadingProgress) {
@@ -542,13 +555,13 @@ class _CommunityPageState extends State<CommunityPage> {
                     return Center(
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
-                        color: AppPalette.softCoral,
+                        color: theme.colorScheme.primary,
                       ),
                     );
                   },
                 )
               : Center(
-                  child: Icon(Icons.checkroom, color: AppPalette.softGray, size: 32),
+                  child: Icon(Icons.checkroom, color: isDark ? AppPalette.gray500 : AppPalette.gray400, size: 32),
                 ),
         ),
 
@@ -560,7 +573,7 @@ class _CommunityPageState extends State<CommunityPage> {
             width: 24,
             height: 24,
             decoration: BoxDecoration(
-              color: AppPalette.softCoral,
+              color: theme.colorScheme.primary,
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
@@ -653,9 +666,12 @@ class _ReactionsBottomSheetState extends State<_ReactionsBottomSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: theme.scaffoldBackgroundColor,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       child: DraggableScrollableSheet(
@@ -672,7 +688,7 @@ class _ReactionsBottomSheetState extends State<_ReactionsBottomSheet> {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: AppPalette.softGray.withOpacity(0.5),
+                  color: theme.colorScheme.onSurface.withOpacity(0.2),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -682,11 +698,11 @@ class _ReactionsBottomSheetState extends State<_ReactionsBottomSheet> {
                 padding: const EdgeInsets.all(20),
                 child: Row(
                   children: [
-                    Icon(Icons.favorite, color: AppPalette.softCoral),
+                    Icon(Icons.favorite, color: theme.colorScheme.primary),
                     const SizedBox(width: 12),
                     Text(
                       'Reacciones',
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      style: theme.textTheme.titleLarge?.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
                     ),
@@ -694,13 +710,13 @@ class _ReactionsBottomSheetState extends State<_ReactionsBottomSheet> {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                       decoration: BoxDecoration(
-                        color: AppPalette.softCoral.withOpacity(0.1),
+                        color: theme.colorScheme.primary.withOpacity(0.1),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
                         '${_reactions.length}',
                         style: TextStyle(
-                          color: AppPalette.softCoral,
+                          color: theme.colorScheme.primary,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -715,14 +731,14 @@ class _ReactionsBottomSheetState extends State<_ReactionsBottomSheet> {
               Expanded(
                 child: _isLoading
                     ? Center(
-                        child: CircularProgressIndicator(color: AppPalette.softCoral),
+                        child: CircularProgressIndicator(color: theme.colorScheme.primary),
                       )
                     : _reactions.isEmpty
                         ? Center(
                             child: Text(
                               'Sin reacciones',
                               style: TextStyle(
-                                color: AppPalette.charcoal.withOpacity(0.5),
+                                color: theme.colorScheme.onSurface.withOpacity(0.5),
                               ),
                             ),
                           )
@@ -760,13 +776,13 @@ class _ReactionsBottomSheetState extends State<_ReactionsBottomSheet> {
                                 subtitle: Text(
                                   reaction.user?.email ?? '',
                                   style: TextStyle(
-                                    color: AppPalette.charcoal.withOpacity(0.5),
+                                    color: theme.colorScheme.onSurface.withOpacity(0.5),
                                     fontSize: 13,
                                   ),
                                 ),
                                 trailing: Icon(
                                   Icons.favorite,
-                                  color: AppPalette.softCoral,
+                                  color: theme.colorScheme.primary,
                                   size: 20,
                                 ),
                               );
@@ -795,6 +811,8 @@ class _PostDetailSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final outfit = post.outfit;
     final garments = outfit?.garmentOutfits ?? [];
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
 
     // Ordenar por orden
     final sorted = List<PostGarmentOutfit>.from(garments)
@@ -802,7 +820,7 @@ class _PostDetailSheet extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: theme.scaffoldBackgroundColor,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       child: DraggableScrollableSheet(
@@ -819,7 +837,7 @@ class _PostDetailSheet extends StatelessWidget {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: AppPalette.softGray.withOpacity(0.5),
+                  color: theme.colorScheme.onSurface.withOpacity(0.2),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -847,7 +865,7 @@ class _PostDetailSheet extends StatelessWidget {
                         children: [
                           Text(
                             outfit?.name ?? 'Outfit',
-                            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                            style: theme.textTheme.titleLarge?.copyWith(
                                   fontWeight: FontWeight.bold,
                                 ),
                           ),
@@ -855,7 +873,7 @@ class _PostDetailSheet extends StatelessWidget {
                             Text(
                               outfit!.description!,
                               style: TextStyle(
-                                color: AppPalette.charcoal.withOpacity(0.6),
+                                color: theme.colorScheme.onSurface.withOpacity(0.6),
                                 fontSize: 14,
                               ),
                               maxLines: 2,
@@ -921,10 +939,10 @@ class _PostDetailSheet extends StatelessWidget {
                   return Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: theme.cardTheme.color,
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
+                          color: Colors.black.withOpacity(isDark ? 0.3 : 0.05),
                           blurRadius: 10,
                           offset: const Offset(0, -4),
                         ),
@@ -939,7 +957,7 @@ class _PostDetailSheet extends StatelessWidget {
                               children: [
                                 Icon(
                                   Icons.favorite,
-                                  color: AppPalette.softCoral,
+                                  color: theme.colorScheme.primary,
                                   size: 24,
                                 ),
                                 const SizedBox(width: 8),
@@ -947,7 +965,7 @@ class _PostDetailSheet extends StatelessWidget {
                                   '${currentPost.reactionCount} reacciones',
                                   style: TextStyle(
                                     fontWeight: FontWeight.w600,
-                                    color: AppPalette.charcoal,
+                                    color: theme.colorScheme.onSurface,
                                   ),
                                 ),
                               ],
@@ -965,8 +983,8 @@ class _PostDetailSheet extends StatelessWidget {
                               ),
                               decoration: BoxDecoration(
                                 color: hasReacted
-                                    ? AppPalette.softCoral
-                                    : AppPalette.lightGray,
+                                    ? theme.colorScheme.primary
+                                    : (isDark ? AppPalette.gray700 : AppPalette.lightGray),
                                 borderRadius: BorderRadius.circular(25),
                               ),
                               child: Row(
@@ -978,14 +996,14 @@ class _PostDetailSheet extends StatelessWidget {
                                       child: CircularProgressIndicator(
                                         strokeWidth: 2,
                                         color:
-                                            hasReacted ? Colors.white : AppPalette.softCoral,
+                                            hasReacted ? Colors.white : theme.colorScheme.primary,
                                       ),
                                     )
                                   else
                                     Icon(
                                       hasReacted ? Icons.favorite : Icons.favorite_border,
                                       color:
-                                          hasReacted ? Colors.white : AppPalette.charcoal,
+                                          hasReacted ? Colors.white : theme.colorScheme.onSurface,
                                       size: 22,
                                     ),
                                   const SizedBox(width: 8),
@@ -993,7 +1011,7 @@ class _PostDetailSheet extends StatelessWidget {
                                     hasReacted ? 'Te gusta' : 'Me gusta',
                                     style: TextStyle(
                                       color:
-                                          hasReacted ? Colors.white : AppPalette.charcoal,
+                                          hasReacted ? Colors.white : theme.colorScheme.onSurface,
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
@@ -1016,6 +1034,9 @@ class _PostDetailSheet extends StatelessWidget {
 
   Widget _buildDetailGarmentCard(
       BuildContext context, PostGarment? garment, int order) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
     return Card(
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -1032,12 +1053,12 @@ class _PostDetailSheet extends StatelessWidget {
                     fit: BoxFit.cover,
                     errorBuilder: (context, error, stackTrace) {
                       return Container(
-                        color: AppPalette.lightGray,
+                        color: isDark ? AppPalette.gray700 : AppPalette.lightGray,
                         child: Center(
                           child: Icon(
                             Icons.checkroom,
                             size: 40,
-                            color: AppPalette.softGray,
+                            color: isDark ? AppPalette.gray500 : AppPalette.gray400,
                           ),
                         ),
                       );
@@ -1045,12 +1066,12 @@ class _PostDetailSheet extends StatelessWidget {
                   )
                 else
                   Container(
-                    color: AppPalette.lightGray,
+                    color: isDark ? AppPalette.gray700 : AppPalette.lightGray,
                     child: Center(
                       child: Icon(
                         Icons.checkroom,
                         size: 40,
-                        color: AppPalette.softGray,
+                        color: isDark ? AppPalette.gray500 : AppPalette.gray400,
                       ),
                     ),
                   ),
@@ -1063,7 +1084,7 @@ class _PostDetailSheet extends StatelessWidget {
                     width: 28,
                     height: 28,
                     decoration: BoxDecoration(
-                      color: AppPalette.softCoral,
+                      color: theme.colorScheme.primary,
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
@@ -1121,7 +1142,7 @@ class _PostDetailSheet extends StatelessWidget {
               children: [
                 Text(
                   garment?.name ?? 'Prenda',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  style: theme.textTheme.bodyMedium?.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
                   maxLines: 1,
@@ -1131,7 +1152,7 @@ class _PostDetailSheet extends StatelessWidget {
                   Text(
                     garment!.description!,
                     style: TextStyle(
-                      color: AppPalette.charcoal.withOpacity(0.6),
+                      color: theme.colorScheme.onSurface.withOpacity(0.6),
                       fontSize: 12,
                     ),
                     maxLines: 1,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/services/auth_service.dart';
 import '../../../../core/services/storage_service.dart';
@@ -16,6 +17,8 @@ class _SplashPageState extends State<SplashPage> {
   @override
   void initState() {
     super.initState();
+    // Quitar el splash nativo ahora que la UI de Flutter ya esta visible
+    FlutterNativeSplash.remove();
     _checkAuthStatus();
   }
 
@@ -84,36 +87,24 @@ class _SplashPageState extends State<SplashPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppPalette.softCoral,
+      backgroundColor: const Color(0xFF667EEA),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Logo o icono de la app
-            Container(
-              width: 120,
-              height: 120,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(30),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.1),
-                    blurRadius: 20,
-                    offset: const Offset(0, 10),
-                  ),
-                ],
-              ),
-              child: Icon(
-                Icons.checkroom,
-                size: 70,
-                color: AppPalette.softCoral,
+            // Logo de la app
+            ClipRRect(
+              borderRadius: BorderRadius.circular(30),
+              child: Image.asset(
+                'assets/images/logo.png',
+                width: 120,
+                height: 120,
               ),
             ),
             const SizedBox(height: 30),
             // Nombre de la app
             const Text(
-              'Fashion App',
+              'Style AI',
               style: TextStyle(
                 fontSize: 32,
                 fontWeight: FontWeight.bold,

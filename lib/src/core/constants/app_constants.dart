@@ -1,7 +1,7 @@
 class AppConstants {
   AppConstants._();
 
-  static const String appName = 'Atelier Vogue';
+  static const String appName = 'Style AI';
   static const String version = '1.0.0';
   static const double defaultPadding = 20;
   static const double borderRadius = 24;

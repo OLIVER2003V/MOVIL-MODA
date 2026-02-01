@@ -167,6 +167,9 @@ class _LoginPageState extends State<LoginPage> {
                                           controller: _emailController,
                                           keyboardType:
                                               TextInputType.emailAddress,
+                                          style: TextStyle(
+                                            color: AppPalette.gray800,
+                                          ),
                                           decoration: InputDecoration(
                                             hintText: '| demo@email.com',
                                             hintStyle: const TextStyle(
@@ -246,6 +249,9 @@ class _LoginPageState extends State<LoginPage> {
                                         TextFormField(
                                           controller: _passwordController,
                                           obscureText: _obscurePassword,
+                                          style: TextStyle(
+                                            color: AppPalette.gray800,
+                                          ),
                                           decoration: InputDecoration(
                                             hintText: '| enter your password',
                                             hintStyle: const TextStyle(

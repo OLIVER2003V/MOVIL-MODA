@@ -145,7 +145,7 @@ class AppTheme {
   static ThemeData _buildTheme(ColorScheme colorScheme, Brightness brightness) {
     final isDark = brightness == Brightness.dark;
     final textColor = isDark ? AppPalette.gray100 : AppPalette.gray800;
-    final subtleColor = isDark ? AppPalette.gray400 : AppPalette.gray500;
+    final subtleColor = isDark ? AppPalette.gray300 : AppPalette.gray500;
     final cardColor = isDark ? AppPalette.gray800 : AppPalette.white;
     final scaffoldColor = isDark ? AppPalette.gray900 : AppPalette.lightGray;
     final dividerColor = isDark ? AppPalette.gray700 : AppPalette.gray200;
@@ -343,15 +343,24 @@ class AppTheme {
         space: 1,
       ),
       bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: cardColor,
+        backgroundColor: isDark ? AppPalette.gray800 : cardColor,
         surfaceTintColor: Colors.transparent,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: cardColor,
+        backgroundColor: isDark ? AppPalette.gray800 : cardColor,
         surfaceTintColor: Colors.transparent,
+        titleTextStyle: TextStyle(
+          color: textColor,
+          fontSize: 20,
+          fontWeight: FontWeight.w600,
+        ),
+        contentTextStyle: TextStyle(
+          color: isDark ? AppPalette.gray200 : AppPalette.gray700,
+          fontSize: 14,
+        ),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(24),
         ),

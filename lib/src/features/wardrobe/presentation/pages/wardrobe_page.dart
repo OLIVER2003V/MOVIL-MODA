@@ -304,7 +304,7 @@ class _WardrobePageState extends State<WardrobePage> {
             Text(
               'Crea tu armario virtual agregando fotos de tus prendas favoritas',
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: AppPalette.charcoal.withOpacity(0.7),
+                    color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
                   ),
               textAlign: TextAlign.center,
             ),
@@ -374,7 +374,7 @@ class _WardrobePageState extends State<WardrobePage> {
                                     .bodyMedium
                                     ?.copyWith(
                                       color:
-                                          AppPalette.charcoal.withOpacity(0.7),
+                                          Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
                                     ),
                               ),
                           ],
@@ -383,22 +383,28 @@ class _WardrobePageState extends State<WardrobePage> {
                     ],
                   ),
                   const SizedBox(height: 16),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppPalette.warmBeige.withOpacity(0.3),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      '${garments.length} prendas',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w600,
-                            color: AppPalette.charcoalGray,
-                          ),
-                    ),
+                  Builder(
+                    builder: (context) {
+                      final theme = Theme.of(context);
+                      final isDark = theme.brightness == Brightness.dark;
+                      return Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 8,
+                        ),
+                        decoration: BoxDecoration(
+                          color: theme.colorScheme.primary.withOpacity(isDark ? 0.2 : 0.1),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Text(
+                          '${garments.length} prendas',
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                                fontWeight: FontWeight.w600,
+                                color: theme.colorScheme.onSurface,
+                              ),
+                        ),
+                      );
+                    },
                   ),
                 ],
               ),
@@ -420,7 +426,7 @@ class _WardrobePageState extends State<WardrobePage> {
                     Text(
                       'No hay prendas en tu armario',
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            color: AppPalette.charcoal.withOpacity(0.7),
+                            color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
                           ),
                     ),
                     const SizedBox(height: 16),
@@ -476,13 +482,16 @@ class _GarmentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
     return Container(
       decoration: BoxDecoration(
-        color: AppPalette.softWhite,
+        color: theme.cardTheme.color,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: AppPalette.softCoral.withOpacity(0.08),
+            color: Colors.black.withOpacity(isDark ? 0.3 : 0.08),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -507,18 +516,18 @@ class _GarmentCard extends StatelessWidget {
                               ? loadingProgress.cumulativeBytesLoaded /
                                   loadingProgress.expectedTotalBytes!
                               : null,
-                          color: AppPalette.softCoral,
+                          color: theme.colorScheme.primary,
                           strokeWidth: 2,
                         ),
                       );
                     },
                     errorBuilder: (context, error, stackTrace) {
                       return Container(
-                        color: AppPalette.lightGray,
-                        child: const Center(
+                        color: isDark ? AppPalette.gray700 : AppPalette.lightGray,
+                        child: Center(
                           child: Icon(
                             Icons.broken_image_outlined,
-                            color: AppPalette.softGray,
+                            color: isDark ? AppPalette.gray500 : AppPalette.gray400,
                             size: 40,
                           ),
                         ),
@@ -801,12 +810,13 @@ class _AddGarmentSheetState extends State<AddGarmentSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Container(
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
       ),
-      decoration: const BoxDecoration(
-        color: AppPalette.cream,
+      decoration: BoxDecoration(
+        color: theme.scaffoldBackgroundColor,
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
       child: SafeArea(
@@ -822,7 +832,7 @@ class _AddGarmentSheetState extends State<AddGarmentSheet> {
                   width: 40,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: AppPalette.softGray,
+                    color: theme.colorScheme.onSurface.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -830,7 +840,7 @@ class _AddGarmentSheetState extends State<AddGarmentSheet> {
               const SizedBox(height: 20),
               Text(
                 'Agregar prenda',
-                style: Theme.of(context).textTheme.titleLarge,
+                style: theme.textTheme.titleLarge,
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 24),
@@ -936,26 +946,27 @@ class _SourceButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(16),
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 24),
         decoration: BoxDecoration(
-          color: AppPalette.softWhite,
+          color: theme.cardTheme.color,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: AppPalette.softCoral.withOpacity(0.3),
+            color: theme.colorScheme.primary.withOpacity(0.3),
           ),
         ),
         child: Column(
           children: [
-            Icon(icon, color: AppPalette.softCoral, size: 32),
+            Icon(icon, color: theme.colorScheme.primary, size: 32),
             const SizedBox(height: 8),
             Text(
               label,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppPalette.softCoral,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.primary,
                     fontWeight: FontWeight.w600,
                   ),
             ),
@@ -1111,11 +1122,12 @@ class _CreateClosetSheetState extends State<CreateClosetSheet> {
   @override
   Widget build(BuildContext context) {
     final bottomPadding = MediaQuery.of(context).viewInsets.bottom;
+    final theme = Theme.of(context);
 
     return Container(
       height: MediaQuery.of(context).size.height * 0.9,
-      decoration: const BoxDecoration(
-        color: AppPalette.cream,
+      decoration: BoxDecoration(
+        color: theme.scaffoldBackgroundColor,
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
       child: Column(
@@ -1126,7 +1138,7 @@ class _CreateClosetSheetState extends State<CreateClosetSheet> {
             width: 40,
             height: 4,
             decoration: BoxDecoration(
-              color: AppPalette.softGray,
+              color: theme.colorScheme.onSurface.withOpacity(0.2),
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -1310,34 +1322,40 @@ class _CreateClosetSheetState extends State<CreateClosetSheet> {
                     ),
                   ),
                 if (_selectedImages.isEmpty)
-                  Container(
-                    padding: const EdgeInsets.all(40),
-                    decoration: BoxDecoration(
-                      color: AppPalette.lightGray,
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(
-                        color: AppPalette.softGray.withOpacity(0.3),
-                        width: 2,
-                      ),
-                    ),
-                    child: Column(
-                      children: [
-                        const Icon(
-                          Icons.add_photo_alternate_outlined,
-                          size: 64,
-                          color: AppPalette.softGray,
+                  Builder(
+                    builder: (context) {
+                      final theme = Theme.of(context);
+                      final isDark = theme.brightness == Brightness.dark;
+                      return Container(
+                        padding: const EdgeInsets.all(40),
+                        decoration: BoxDecoration(
+                          color: isDark ? AppPalette.gray800 : AppPalette.lightGray,
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(
+                            color: theme.colorScheme.onSurface.withOpacity(0.1),
+                            width: 2,
+                          ),
                         ),
-                        const SizedBox(height: 16),
-                        Text(
-                          'Agrega fotos de tus prendas',
-                          style:
-                              Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                    color: AppPalette.charcoal.withOpacity(0.6),
-                                  ),
-                          textAlign: TextAlign.center,
+                        child: Column(
+                          children: [
+                            Icon(
+                              Icons.add_photo_alternate_outlined,
+                              size: 64,
+                              color: isDark ? AppPalette.gray500 : AppPalette.gray400,
+                            ),
+                            const SizedBox(height: 16),
+                            Text(
+                              'Agrega fotos de tus prendas',
+                              style:
+                                  theme.textTheme.bodyLarge?.copyWith(
+                                        color: theme.colorScheme.onSurface.withOpacity(0.6),
+                                      ),
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
+                      );
+                    },
                   )
                 else
                   GridView.builder(
@@ -1362,48 +1380,54 @@ class _CreateClosetSheetState extends State<CreateClosetSheet> {
             ),
           ),
         ),
-        Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            color: AppPalette.softWhite,
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.05),
-                blurRadius: 10,
-                offset: const Offset(0, -4),
+        Builder(
+          builder: (context) {
+            final theme = Theme.of(context);
+            final isDark = theme.brightness == Brightness.dark;
+            return Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: theme.cardTheme.color,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(isDark ? 0.3 : 0.05),
+                    blurRadius: 10,
+                    offset: const Offset(0, -4),
+                  ),
+                ],
               ),
-            ],
-          ),
-          child: SafeArea(
-            child: Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed:
-                        _isLoading ? null : () => setState(() => _currentStep = 0),
-                    child: const Text('Atrás'),
-                  ),
+              child: SafeArea(
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed:
+                            _isLoading ? null : () => setState(() => _currentStep = 0),
+                        child: const Text('Atrás'),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      flex: 2,
+                      child: ElevatedButton(
+                        onPressed: _isLoading ? null : _createCloset,
+                        child: _isLoading
+                            ? const SizedBox(
+                                width: 24,
+                                height: 24,
+                                child: CircularProgressIndicator(
+                                  color: Colors.white,
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : const Text('Crear armario'),
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  flex: 2,
-                  child: ElevatedButton(
-                    onPressed: _isLoading ? null : _createCloset,
-                    child: _isLoading
-                        ? const SizedBox(
-                            width: 24,
-                            height: 24,
-                            child: CircularProgressIndicator(
-                              color: Colors.white,
-                              strokeWidth: 2,
-                            ),
-                          )
-                        : const Text('Crear armario'),
-                  ),
-                ),
-              ],
-            ),
-          ),
+              ),
+            );
+          },
         ),
       ],
     );
@@ -1477,26 +1501,27 @@ class _AddButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(16),
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 20),
         decoration: BoxDecoration(
-          color: AppPalette.softWhite,
+          color: theme.cardTheme.color,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: AppPalette.softCoral.withOpacity(0.3),
+            color: theme.colorScheme.primary.withOpacity(0.3),
           ),
         ),
         child: Column(
           children: [
-            Icon(icon, color: AppPalette.softCoral, size: 32),
+            Icon(icon, color: theme.colorScheme.primary, size: 32),
             const SizedBox(height: 8),
             Text(
               label,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppPalette.softCoral,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.primary,
                     fontWeight: FontWeight.w600,
                   ),
             ),

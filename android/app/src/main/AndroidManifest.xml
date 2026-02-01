@@ -1,9 +1,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Permisos de internet para hacer requests HTTP -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Permisos de cámara para escaneo facial -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.front" android:required="false" />
     
     <application
-        android:label="mobile"
+        android:label="Style AI"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

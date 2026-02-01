@@ -239,7 +239,7 @@ class _UserAttributesOnboardingPageState
   Widget _buildPhysicalStep() {
     return FadeInUp(
       duration: const Duration(milliseconds: 500),
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -276,7 +276,7 @@ class _UserAttributesOnboardingPageState
   Widget _buildProfessionStep() {
     return FadeInUp(
       duration: const Duration(milliseconds: 500),
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -299,8 +299,17 @@ class _UserAttributesOnboardingPageState
               child: TextField(
                 onChanged: (value) =>
                     setState(() => _profession = value.isEmpty ? null : value),
+                style: const TextStyle(
+                  color: AppPalette.charcoalGray,
+                ),
+                cursorColor: AppPalette.softCoral,
                 decoration: InputDecoration(
                   hintText: 'Ej: Diseñador, Estudiante, Médico...',
+                  hintStyle: TextStyle(
+                    color: AppPalette.softGray,
+                  ),
+                  filled: true,
+                  fillColor: Colors.white,
                   prefixIcon: Icon(
                     Icons.work_outline,
                     color: AppPalette.softCoral,
@@ -336,7 +345,7 @@ class _UserAttributesOnboardingPageState
   Widget _buildSkinToneStep() {
     return FadeInUp(
       duration: const Duration(milliseconds: 500),
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
