@@ -138,7 +138,7 @@ class _ProfilePageState extends State<ProfilePage> {
             const SizedBox(height: 24),
             // Nombre del usuario
             Text(
-              provider.user!.name,
+              provider.user!.name ?? 'Sin nombre',
               style: theme.textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
@@ -197,7 +197,7 @@ class _ProfilePageState extends State<ProfilePage> {
       ),
       child: Center(
         child: Text(
-          user.name[0].toUpperCase(),
+          (user.name?.isNotEmpty == true ? user.name![0] : '?').toUpperCase(),
           style: const TextStyle(
             fontSize: 48,
             fontWeight: FontWeight.bold,

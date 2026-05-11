@@ -43,7 +43,7 @@ class UserAttributeService {
       }
 
       final response = await http.get(
-        Uri.parse('$baseUrl/$userId'),
+        Uri.parse('$baseUrl/by-user/$userId'),
         headers: {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $token',
