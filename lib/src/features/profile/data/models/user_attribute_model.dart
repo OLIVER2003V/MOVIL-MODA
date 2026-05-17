@@ -6,6 +6,9 @@ class UserAttribute {
   final double? weight;
   final String? bodyType;
 
+  // Test de colorimetría o similar
+  final String? testType;
+
   // Apariencia
   final String? skinTone;
   final String? faceType;
@@ -46,6 +49,7 @@ class UserAttribute {
     this.clothingSize,
     this.shoeSize,
     this.budget,
+    this.testType,
     required this.userId,
   });
 
@@ -69,6 +73,7 @@ class UserAttribute {
       clothingSize: json['clothingSize'] as String?,
       shoeSize: (json['shoeSize'] as num?)?.toDouble(),
       budget: json['budget'] as String?,
+      testType: json['testType'] as String?,
       userId: json['userId'] as String,
     );
   }
@@ -93,6 +98,7 @@ class UserAttribute {
       if (clothingSize != null) 'clothingSize': clothingSize,
       if (shoeSize != null) 'shoeSize': shoeSize,
       if (budget != null) 'budget': budget,
+      if (testType != null) 'testType': testType,
       'userId': userId,
     };
   }

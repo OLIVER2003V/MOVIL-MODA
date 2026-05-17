@@ -122,7 +122,7 @@ class _LoginPageState extends State<LoginPage> {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          'Sign in',
+                                          'Iniciar sesión',
                                           style: TextStyle(
                                             fontSize: 32,
                                             fontWeight: FontWeight.bold,
@@ -155,7 +155,7 @@ class _LoginPageState extends State<LoginPage> {
                                           CrossAxisAlignment.start,
                                       children: [
                                         const Text(
-                                          'Email',
+                                          'Correo electrónico',
                                           style: TextStyle(
                                             fontSize: 14,
                                             fontWeight: FontWeight.w600,
@@ -171,7 +171,7 @@ class _LoginPageState extends State<LoginPage> {
                                             color: AppPalette.gray800,
                                           ),
                                           decoration: InputDecoration(
-                                            hintText: '| demo@email.com',
+                                            hintText: '| correo@ejemplo.com',
                                             hintStyle: const TextStyle(
                                               color: Color(0xFFCCCCCC),
                                               fontSize: 14,
@@ -238,7 +238,7 @@ class _LoginPageState extends State<LoginPage> {
                                           CrossAxisAlignment.start,
                                       children: [
                                         const Text(
-                                          'Password',
+                                          'Contraseña',
                                           style: TextStyle(
                                             fontSize: 14,
                                             fontWeight: FontWeight.w600,
@@ -253,7 +253,7 @@ class _LoginPageState extends State<LoginPage> {
                                             color: AppPalette.gray800,
                                           ),
                                           decoration: InputDecoration(
-                                            hintText: '| enter your password',
+                                            hintText: '| ingresa tu contraseña',
                                             hintStyle: const TextStyle(
                                               color: Color(0xFFCCCCCC),
                                               fontSize: 14,
@@ -351,7 +351,7 @@ class _LoginPageState extends State<LoginPage> {
                                         ),
                                         const SizedBox(width: 8),
                                         const Text(
-                                          'Remember Me',
+                                          'Recordarme',
                                           style: TextStyle(
                                             fontSize: 14,
                                             color: Color(0xFF666666),
@@ -363,7 +363,7 @@ class _LoginPageState extends State<LoginPage> {
                                             // TODO: Implementar forgot password
                                           },
                                           child: Text(
-                                            'Forget Password?',
+                                            '¿Olvidaste tu contraseña?',
                                             style: TextStyle(
                                               fontSize: 14,
                                               color: AppPalette.softCoral,
@@ -411,7 +411,7 @@ class _LoginPageState extends State<LoginPage> {
                                                 ),
                                               )
                                             : const Text(
-                                                'Login',
+                                                'Iniciar sesión',
                                                 style: TextStyle(
                                                   fontSize: 16,
                                                   fontWeight: FontWeight.w600,
@@ -439,13 +439,13 @@ class _LoginPageState extends State<LoginPage> {
                                             ),
                                             children: [
                                               const TextSpan(
-                                                text: "Don't have an Account? ",
+                                                text: "¿No tienes una cuenta? ",
                                                 style: TextStyle(
                                                   color: Color(0xFF666666),
                                                 ),
                                               ),
                                               TextSpan(
-                                                text: 'Sign up',
+                                                text: 'Regístrate',
                                                 style: TextStyle(
                                                   color: AppPalette.softCoral,
                                                   fontWeight: FontWeight.bold,
