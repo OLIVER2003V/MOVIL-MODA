@@ -149,7 +149,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          'Sign up',
+                                          'Regístrate',
                                           style: TextStyle(
                                             fontSize: 32,
                                             fontWeight: FontWeight.bold,
@@ -182,7 +182,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                           CrossAxisAlignment.start,
                                       children: [
                                         const Text(
-                                          'Full Name',
+                                          'Nombre completo',
                                           style: TextStyle(
                                             fontSize: 14,
                                             fontWeight: FontWeight.w600,
@@ -197,7 +197,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                             color: AppPalette.gray800,
                                           ),
                                           decoration: InputDecoration(
-                                            hintText: '| John Doe',
+                                            hintText: '| Juan Pérez',
                                             hintStyle: const TextStyle(
                                               color: Color(0xFFCCCCCC),
                                               fontSize: 14,
@@ -261,7 +261,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                           CrossAxisAlignment.start,
                                       children: [
                                         const Text(
-                                          'Email',
+                                          'Correo electrónico',
                                           style: TextStyle(
                                             fontSize: 14,
                                             fontWeight: FontWeight.w600,
@@ -277,7 +277,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                             color: AppPalette.gray800,
                                           ),
                                           decoration: InputDecoration(
-                                            hintText: '| demo@email.com',
+                                            hintText: '| correo@ejemplo.com',
                                             hintStyle: const TextStyle(
                                               color: Color(0xFFCCCCCC),
                                               fontSize: 14,
@@ -344,7 +344,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                           CrossAxisAlignment.start,
                                       children: [
                                         const Text(
-                                          'Password',
+                                          'Contraseña',
                                           style: TextStyle(
                                             fontSize: 14,
                                             fontWeight: FontWeight.w600,
@@ -359,7 +359,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                             color: AppPalette.gray800,
                                           ),
                                           decoration: InputDecoration(
-                                            hintText: '| enter your password',
+                                            hintText: '| ingresa tu contraseña',
                                             hintStyle: const TextStyle(
                                               color: Color(0xFFCCCCCC),
                                               fontSize: 14,
@@ -441,7 +441,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                           CrossAxisAlignment.start,
                                       children: [
                                         const Text(
-                                          'Confirm Password',
+                                          'Confirmar contraseña',
                                           style: TextStyle(
                                             fontSize: 14,
                                             fontWeight: FontWeight.w600,
@@ -457,7 +457,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                             color: AppPalette.gray800,
                                           ),
                                           decoration: InputDecoration(
-                                            hintText: '| confirm your password',
+                                            hintText: '| confirma tu contraseña',
                                             hintStyle: const TextStyle(
                                               color: Color(0xFFCCCCCC),
                                               fontSize: 14,
@@ -558,14 +558,14 @@ class _RegisterPageState extends State<RegisterPage> {
                                         Expanded(
                                           child: Text.rich(
                                             TextSpan(
-                                              text: 'I agree to the ',
+                                              text: 'Acepto los ',
                                               style: const TextStyle(
                                                 fontSize: 13,
                                                 color: Color(0xFF666666),
                                               ),
                                               children: [
                                                 TextSpan(
-                                                  text: 'Terms & Conditions',
+                                                  text: 'Términos y condiciones',
                                                   style: TextStyle(
                                                     color: AppPalette.softCoral,
                                                     fontWeight: FontWeight.w600,
@@ -615,7 +615,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                                 ),
                                               )
                                             : const Text(
-                                                'Sign up',
+                                                'Regístrate',
                                                 style: TextStyle(
                                                   fontSize: 16,
                                                   fontWeight: FontWeight.w600,
@@ -644,13 +644,13 @@ class _RegisterPageState extends State<RegisterPage> {
                                             children: [
                                               const TextSpan(
                                                 text:
-                                                    "Already have an Account? ",
+                                                    "¿Ya tienes una cuenta? ",
                                                 style: TextStyle(
                                                   color: Color(0xFF666666),
                                                 ),
                                               ),
                                               TextSpan(
-                                                text: 'Sign in',
+                                                text: 'Inicia sesión',
                                                 style: TextStyle(
                                                   color: AppPalette.softCoral,
                                                   fontWeight: FontWeight.bold,
